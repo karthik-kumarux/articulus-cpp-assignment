@@ -3,115 +3,82 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A screen recording of the Articulus C++ assignment, including circle rasterization, circle fitting, and the extra-credit ellipse fit.">
-  <title>Articulus C++ Assignment Demo</title>
-  <style>
-    :root {
-      color-scheme: light;
-      font-family: "Segoe UI", system-ui, sans-serif;
-      color: #132641;
-      background: #f2f6fb;
-    }
-
-    * { box-sizing: border-box; }
-    body { margin: 0; }
-
-    .page {
-      width: min(960px, calc(100% - 48px));
-      margin: 0 auto;
-    }
-
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px 24px;
-      padding: 22px 0;
-      border-bottom: 1px solid #ccd8e6;
-    }
-
-    .name {
-      margin: 0;
-      font-size: 0.95rem;
-      font-weight: 650;
-    }
-
-    .download {
-      display: inline-block;
-      padding: 10px 15px;
-      border-radius: 9px;
-      background: #1a46b0;
-      color: white;
-      font-size: 0.875rem;
-      font-weight: 650;
-      text-decoration: none;
-    }
-
-    .download:hover { background: #153a93; }
-    .download:focus-visible { outline: 3px solid #10243e; outline-offset: 3px; }
-
-    main { padding: clamp(30px, 5vw, 48px) 0 50px; }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(2rem, 5.5vw, 3.55rem);
-      line-height: 1.08;
-      letter-spacing: -0.04em;
-      text-wrap: balance;
-    }
-
-    .summary {
-      margin: 14px 0 28px;
-      max-width: 710px;
-      color: #354d68;
-      font-size: clamp(1rem, 2vw, 1.16rem);
-      line-height: 1.55;
-    }
-
-    figure { margin: 0; }
-
-    video {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 8 / 5;
-      border: 1px solid #c4d3e4;
-      border-radius: 14px;
-      background: #e7eef6;
-      box-shadow: 0 14px 34px #1c355212;
-    }
-
-    figcaption {
-      margin-top: 14px;
-      color: #354d68;
-      font-size: 0.875rem;
-    }
-
-    @media (max-width: 540px) {
-      .page { width: calc(100% - 32px); }
-      .summary { margin-bottom: 20px; }
-      video { border-radius: 10px; }
-    }
-  </style>
+  <meta name="description" content="Try circle rasterization, circle fitting, and ellipse fitting on an interactive grid.">
+  <title>Articulus | Circle Geometry</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./grid.js" type="module"></script>
 </head>
 <body>
   <div class="page">
-    <header>
-      <p class="name">Articulus C++ Assignment</p>
-      <a class="download" href="Articulus-Demo.mp4" download>Download MP4</a>
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Articulus <small>C++ assignment</small></span>
+      </div>
+      <button class="demo-button" id="open-demo" type="button" aria-haspopup="dialog">
+        <span class="play-mark" aria-hidden="true"></span> Demo
+      </button>
     </header>
+
     <main>
-      <h1>Circle rasterization and curve fitting</h1>
-      <p class="summary">Watch the Windows apps rasterize a hand-drawn circle and fit a circle or rotated ellipse to selected grid points.</p>
-      <figure>
-        <video controls playsinline preload="metadata" poster="demo-preview.jpg" width="1280" height="800" aria-label="Articulus assignment screen recording">
-          <source src="Articulus-Demo.mp4" type="video/mp4">
-          <p>Open the <a href="Articulus-Demo.mp4">screen recording</a>.</p>
-        </video>
-        <figcaption>32-second screen recording</figcaption>
-      </figure>
+      <h1>Circle geometry</h1>
+      <div class="workspace">
+        <section class="board" aria-label="Interactive grid">
+          <div class="board-toolbar">
+            <div class="mode-switch" role="group" aria-label="Grid mode">
+              <button type="button" data-mode="raster" aria-pressed="true">Rasterize</button>
+              <button type="button" data-mode="fit" aria-pressed="false">Best fit</button>
+            </div>
+            <span class="grid-size">20 × 20 grid</span>
+          </div>
+          <canvas id="grid" width="560" height="560" tabindex="0"
+            aria-label="20 by 20 interactive point grid"
+            aria-describedby="grid-status raster-hint">
+            This interactive grid requires Canvas support.
+          </canvas>
+          <p id="grid-status" class="status" role="status">Loading geometry…</p>
+          <noscript>This grid requires JavaScript.</noscript>
+        </section>
+
+        <aside class="guide" aria-label="Grid controls">
+          <section id="raster-guide">
+            <h2>Circle rasterization</h2>
+            <p id="raster-hint">Drag from any point to draw a circle. Release to highlight its nearest grid points.</p>
+            <ul class="legend">
+              <li><span class="swatch stroke" aria-hidden="true"></span> Original circle</li>
+              <li><span class="swatch dot" aria-hidden="true"></span> Highlighted points</li>
+              <li><span class="swatch bounds" aria-hidden="true"></span> Inner and outer bounds</li>
+            </ul>
+            <button class="clear-button" id="clear-raster" type="button">Clear grid</button>
+          </section>
+
+          <section id="fit-guide" hidden>
+            <h2>Fit a curve</h2>
+            <p id="fit-hint">Select dots to fit a circle or ellipse. On the grid, arrow keys move the focus and Space toggles a dot.</p>
+            <div class="fit-actions">
+              <button type="button" data-fit="circle" aria-keyshortcuts="G">Fit circle <kbd>G</kbd></button>
+              <button type="button" data-fit="ellipse" aria-keyshortcuts="E">Fit ellipse <kbd>E</kbd></button>
+              <button type="button" id="clear-fit" aria-keyshortcuts="C">Clear grid <kbd>C</kbd></button>
+            </div>
+          </section>
+        </aside>
+      </div>
     </main>
   </div>
+
+  <dialog id="demo-dialog" aria-labelledby="demo-title">
+    <div class="dialog-content">
+      <div class="dialog-header">
+        <h2 id="demo-title">Assignment demo</h2>
+        <form method="dialog">
+          <button class="close-button" type="submit">Close</button>
+        </form>
+      </div>
+      <video id="demo-video" controls playsinline preload="none" width="1280" height="800" poster="./demo-preview.jpg" aria-label="Articulus assignment screen recording">
+        <source src="./Articulus-Demo.mp4" type="video/mp4">
+        <a href="./Articulus-Demo.mp4">Download the screen recording</a>
+      </video>
+    </div>
+  </dialog>
 </body>
 </html>

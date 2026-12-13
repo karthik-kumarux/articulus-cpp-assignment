@@ -29,3 +29,15 @@ Both applications were compiled as Win32 GUI executables on Windows using LLVM-M
 | Clear and close | **C** restored the fitting app's gray grid and removed the curve. **Esc** closed the rasterizer cleanly. | Pass |
 
 [Initial raster grid](screenshots/01-initial-grid.jpg) · [Rasterized circle](screenshots/02-circle-rasterization.jpg) · [Initial fitting grid](screenshots/03-fitting-grid.jpg) · [Selected points](screenshots/04-selected-points.jpg) · [Best-fit circle](screenshots/05-best-fit-circle.jpg) · [Best-fit ellipse](screenshots/06-best-fit-ellipse.jpg)
+
+## Browser version
+
+The WebAssembly build uses the same C++ geometry. Browser checks in Chrome exercised the following behavior.
+
+| Check | Observed result |
+| --- | --- |
+| Rasterization | An off-grid drag showed a blue preview, then highlighted points and both bounds on release. A new drag cleared the previous raster. |
+| Circle and ellipse fitting | The circle shortcut rejected an empty selection. Both curve fits drew their results for the same six points. Clearing removed the fit and reset the dots. |
+| Keyboard selection | Arrow keys moved the focus across the grid, and Space toggled the focused dot in both directions. |
+| In-page video | **Demo** opened and played the 32-second recording. Closing the dialog paused the video and preserved the fitted ellipse. |
+| Mobile layout and input | The page fit a 390-pixel viewport without horizontal scrolling. A touch drag produced the raster and bounds. |

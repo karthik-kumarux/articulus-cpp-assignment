@@ -15,9 +15,23 @@ Two C++17 Windows applications share a 20 × 20 grid and the supplied GLUT canva
   </tr>
 </table>
 
-### Video demo
+### Interactive browser version
 
-The [demo folder](demo/) contains the 32-second recording and a static page to play it. To deploy it on Vercel, set **Root Directory** to `demo`, select the **Other** framework preset, and leave the build command empty.
+The browser version has **Rasterize** and **Best fit** modes on the same 20 × 20 grid. The **Demo** button plays the 32-second screen recording in a dialog on the page. The browser runs the same C++ geometry code as the desktop programs through WebAssembly.
+
+For a local preview, start a static server from the repository root and open `http://localhost:8000`.
+
+```powershell
+python -m http.server 8000 --directory demo
+```
+
+For Vercel, use the repository root as **Root Directory**. [vercel.json](vercel.json) serves the `demo` directory as the site and redirects the previous `/demo/` URL to the home page. The WebAssembly module is included, so deployment requires no compilation.
+
+Rebuild `demo/geometry.wasm` after changing the C++ geometry or its browser interface. Use Zig 0.15.2, or pass its executable path with `-Zig`.
+
+```powershell
+.\build-web.ps1
+```
 
 ## Run and controls
 
