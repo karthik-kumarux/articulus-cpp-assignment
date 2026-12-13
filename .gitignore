@@ -1,0 +1,12 @@
+/.vs/
+/build/
+/out/
+*.vcxproj.user
+*.sln.docstates
+*.suo
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.zip
+*.mp4

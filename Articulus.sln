@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CircleRasterization", "projects\CircleRasterization.vcxproj", "{E80EAE3D-7FC7-436F-B03D-6DC6DCF69A9B}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "BestFitCircle", "projects\BestFitCircle.vcxproj", "{7CB048CB-A6C3-421B-9279-82E40639016C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Win32 = Debug|Win32
+		Release|Win32 = Release|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E80EAE3D-7FC7-436F-B03D-6DC6DCF69A9B}.Debug|Win32.ActiveCfg = Debug|Win32
+		{E80EAE3D-7FC7-436F-B03D-6DC6DCF69A9B}.Debug|Win32.Build.0 = Debug|Win32
+		{E80EAE3D-7FC7-436F-B03D-6DC6DCF69A9B}.Release|Win32.ActiveCfg = Release|Win32
+		{E80EAE3D-7FC7-436F-B03D-6DC6DCF69A9B}.Release|Win32.Build.0 = Release|Win32
+		{7CB048CB-A6C3-421B-9279-82E40639016C}.Debug|Win32.ActiveCfg = Debug|Win32
+		{7CB048CB-A6C3-421B-9279-82E40639016C}.Debug|Win32.Build.0 = Debug|Win32
+		{7CB048CB-A6C3-421B-9279-82E40639016C}.Release|Win32.ActiveCfg = Release|Win32
+		{7CB048CB-A6C3-421B-9279-82E40639016C}.Release|Win32.Build.0 = Release|Win32
+	EndGlobalSection
+EndGlobal

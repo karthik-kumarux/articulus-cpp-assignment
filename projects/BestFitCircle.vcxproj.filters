@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC106D6-C1D0-4829-90DA-E35E15DBFB75}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{D323AE33-5239-4495-87C9-9F2AC0DDF478}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\src\Canvas.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="..\src\CurveFitting.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="..\src\main.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="..\src\MyCanvas.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="..\src\Rasterizer.cpp"><Filter>Source Files</Filter></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\src\Canvas.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="..\src\Geometry.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="..\src\GridView.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="..\src\MyCanvas.h"><Filter>Header Files</Filter></ClInclude>
+  </ItemGroup>
+</Project>
