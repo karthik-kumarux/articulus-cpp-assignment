@@ -15,6 +15,10 @@ Two C++17 Windows applications share a 20 × 20 grid and the supplied GLUT canva
   </tr>
 </table>
 
+### Video demo
+
+The [demo folder](demo/) contains the 32-second recording and a static page to play it. To deploy it on Vercel, set **Root Directory** to `demo`, select the **Other** framework preset, and leave the build command empty.
+
 ## Run and controls
 
 Keep the supplied `glut32.dll` in the same directory as the executables.

@@ -5,6 +5,7 @@
 *.props text eol=crlf
 *.ps1 text eol=crlf
 *.jpg binary
+*.mp4 binary
 *.dll binary
 *.lib binary
 /vendor/glut/glut.h -text whitespace=-trailing-space
